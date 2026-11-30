@@ -89,8 +89,17 @@
       <article class="entry-card">
         <div class="entry-thumb"><span>作品</span></div>
         <div class="entry-body">
+          <time datetime="2026-11">2026 年 11 月</time>
+          <h3>作品一：智能导购 Agent</h3>
+          <p>服装店 AI 导购助手：把用户提问分成导购和闲聊两类，导购链路用 Text-to-SQL 查询 42 条商品数据，用 FAISS 向量检索回答退换货、运费、积分等店铺政策，并通过事实校验和边界拒绝避免编造库存或假装完成下单。服务用 FastAPI + LangChain 搭建，接入 DeepSeek 和 bge-m3 向量模型；短期记忆保留最近 5 轮对话，长期记忆按 session_id 存进 SQLite，重启后不丢失、会话之间互相隔离。文档还记录了二期从 Flask 迁到 FastAPI 时只改入口层和存储层、Agent 和工具层不动的取舍，以及 33 条一期验收用例和 5 条二期新增用例的测试结果。</p>
+          <a href="https://www.modelscope.cn/studios/y15039957095/shop-guide-agent" target="_blank" rel="noopener">查看作品 →</a>
+        </div>
+      </article>
+      <article class="entry-card">
+        <div class="entry-thumb"><span>作品</span></div>
+        <div class="entry-body">
           <time datetime="2026-10">2026 年 10 月</time>
-          <h3>作品一：生活大爆炸台词检索系统</h3>
+          <h3>作品二：生活大爆炸台词检索系统</h3>
           <p>面向抖音创作者的小工具：输入中英文关键词，快速从《生活大爆炸》台词里找到适合做视频切片的那句，并直接预览对应片段、复制分享链接。当前只收录第一季第一集，作为可跑通的 demo。前端用 Vite + React + TypeScript，台词数据放在 Supabase，视频片段存在 Cloudflare R2，素材用 Python 和 ffmpeg 预处理，页面部署在 Netlify。整条链路围绕搜索、播放和分享展开。</p>
           <a href="https://bbt-search1-deploy.netlify.app" target="_blank" rel="noopener">查看作品 →</a>
         </div>
@@ -99,7 +108,7 @@
         <div class="entry-thumb"><span>作品</span></div>
         <div class="entry-body">
           <time datetime="2026-11">2026 年 11 月 </time>
-          <h3>作品二：跨境电商 ERP 演示系统</h3>
+          <h3>作品三：跨境电商 ERP 演示系统</h3>
           <p>面向跨境电商运营和仓库管理场景的 ERP 演示系统：模拟订单进入、人工审核、选择仓库和物流、发货、生成运单号、扣减库存的完整流程。核心履约链路接真实后端与 Supabase PostgreSQL：前端用 Vite + React + TypeScript，后端用 Netlify Functions，发货逻辑用 PL/pgSQL 事务函数和行锁处理库存扣减与并发问题；商品、采购、售后、利润、报表和店铺页面仍用本地 mock 展示。当前版本没有登录和权限体系，所有访客共享同一份演示数据，可用重置功能恢复初始状态。整条链路围绕下单、审核、发货和库存管理展开。</p>
           <a href="https://cross-border-erp-deploy.netlify.app/dashboard" target="_blank" rel="noopener">查看作品 →</a>
         </div>
@@ -108,7 +117,7 @@
         <div class="entry-thumb"><span>作品</span></div>
         <div class="entry-body">
           <time datetime="2025-12">2025 年 12 月</time>
-          <h3>作品三：基于 Coze 的智能分析助手</h3>
+          <h3>作品四：基于 Coze 的智能分析助手</h3>
           <p>面向企业经营分析场景的 Coze 智能体：把用户的自然语言问题转成可执行的数据分析任务，按“理解问题—匹配业务口径—拆解任务—查询数据—展示结果—总结建议—引导追问”的顺序推进。用“数据模型＋维度信息”双知识库管理收入、成本、利润等指标和年度、产品、组织、客户等维度，结合别名和当前时间理解口语化提问；把“生成分析思路”和“数据查询及分析”拆成两个阶段，先给出可解释方案，再逐个子问题调用 SQL 查询子工作流，并禁止跨模型混用，减少字段杜撰和口径错误。查询结果接入“图表大师”生成图表或表格，统一输出数据概述、总结建议和推荐追问，把单次问数延展为连续分析。</p>
           <a href="https://www.coze.cn/store/agent/7707609344833601562?bot_id=true" target="_blank" rel="noopener">查看作品 →</a>
         </div>
@@ -117,18 +126,9 @@
         <div class="entry-thumb"><span>作品</span></div>
         <div class="entry-body">
           <time datetime="2025-06">2025 年 6 月</time>
-          <h3>作品四：基于 Coze 的知识问答助手</h3>
+          <h3>作品五：基于 Coze 的知识问答助手</h3>
           <p>根据自己的学习需求搭建的 Coze 知识问答工作流：把自然语言提问转成意图识别与知识检索任务，走“接收问题—意图判别—Query 改写—多路检索—生成回答—安抚引导”的完整链路，实现 Coze 相关问题的分钟级查询解惑。用“大模型意图识别＋条件选择器”做两级分流，把产品使用问题和非产品问题分别送到知识库检索和直接回复两条路径，避免无关问题占用检索资源；检索源包含表格版、文档版、图片和网页链接四类知识库，检索前用 Query 改写节点补充语义和关键词，提升召回率。产品问题场景还设计了“安抚先行＋回答跟进”的分段输出，先提示正在搜索，再给出完整答案，降低等待焦虑。</p>
           <a href="https://www.coze.cn/store/agent/7709754055052656703?bot_id=true&amp;from=bots_publish&amp;bid=6lvkvjo1o701v" target="_blank" rel="noopener">查看作品 →</a>
-        </div>
-      </article>
-      <article class="entry-card">
-        <div class="entry-thumb"><span>作品</span></div>
-        <div class="entry-body">
-          <time datetime="2026-11">2026 年 11 月</time>
-          <h3>作品五：智能导购 Agent</h3>
-          <p>服装店 AI 导购助手：把用户提问分成导购和闲聊两类，导购链路用 Text-to-SQL 查询 42 条商品数据，用 FAISS 向量检索回答退换货、运费、积分等店铺政策，并通过事实校验和边界拒绝避免编造库存或假装完成下单。服务用 FastAPI + LangChain 搭建，接入 DeepSeek 和 bge-m3 向量模型；短期记忆保留最近 5 轮对话，长期记忆按 session_id 存进 SQLite，重启后不丢失、会话之间互相隔离。文档还记录了二期从 Flask 迁到 FastAPI 时只改入口层和存储层、Agent 和工具层不动的取舍，以及 33 条一期验收用例和 5 条二期新增用例的测试结果。</p>
-          <a href="https://github.com/yangf9314-boop/shop-guide-agent/blob/main/%E6%99%BA%E8%83%BD%E5%AF%BC%E8%B4%ADagent/shop-guide-agent/README.md" target="_blank" rel="noopener">查看作品 →</a>
         </div>
       </article>
     </section>
