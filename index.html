@@ -78,7 +78,7 @@
           <h1 id="works-title">Vibe coding 作品</h1>
           <p class="page-intro">用 AI 辅助做出来的小工具、页面和实验。每一个都写清楚做了什么、解决什么问题，并放上网址。</p>
         </div>
-        <span class="count-pill" data-count>5 个作品</span>
+        <span class="count-pill" data-count>6 个作品</span>
       </div>
 
       <div class="search-block" data-search-scope>
@@ -120,6 +120,15 @@
           <h3>作品四：基于 Coze 的知识问答助手</h3>
           <p>根据自己的学习需求搭建的 Coze 知识问答工作流：把自然语言提问转成意图识别与知识检索任务，走“接收问题—意图判别—Query 改写—多路检索—生成回答—安抚引导”的完整链路，实现 Coze 相关问题的分钟级查询解惑。用“大模型意图识别＋条件选择器”做两级分流，把产品使用问题和非产品问题分别送到知识库检索和直接回复两条路径，避免无关问题占用检索资源；检索源包含表格版、文档版、图片和网页链接四类知识库，检索前用 Query 改写节点补充语义和关键词，提升召回率。产品问题场景还设计了“安抚先行＋回答跟进”的分段输出，先提示正在搜索，再给出完整答案，降低等待焦虑。</p>
           <a href="https://www.coze.cn/store/agent/7709754055052656703?bot_id=true&amp;from=bots_publish&amp;bid=6lvkvjo1o701v" target="_blank" rel="noopener">查看作品 →</a>
+        </div>
+      </article>
+      <article class="entry-card">
+        <div class="entry-thumb"><span>作品</span></div>
+        <div class="entry-body">
+          <time datetime="2026-11-30">2026 年 11 月 30 日</time>
+          <h3>作品五：智能导购 Agent（面试准备文档）</h3>
+          <p>一份服装店 AI 导购助手的面试准备文档：把用户提问分成导购和闲聊两类，导购链路用 Text-to-SQL 查询 42 条商品数据，用 FAISS 向量检索回答退换货、运费、积分等店铺政策，并通过事实校验和边界拒绝避免编造库存或假装完成下单。服务用 FastAPI + LangChain 搭建，接入 DeepSeek 和 bge-m3 向量模型；短期记忆保留最近 5 轮对话，长期记忆按 session_id 存进 SQLite，重启后不丢失、会话之间互相隔离。文档还记录了二期从 Flask 迁到 FastAPI 时只改入口层和存储层、Agent 和工具层不动的取舍，以及 33 条一期验收用例和 5 条二期新增用例的测试结果。</p>
+          <a href="https://github.com/yangf9314-boop/shop-guide-agent/blob/main/%E6%99%BA%E8%83%BD%E5%AF%BC%E8%B4%ADagent/shop-guide-agent/README.md" target="_blank" rel="noopener">查看作品 →</a>
         </div>
       </article>
     </section>
