@@ -89,7 +89,7 @@
       <article class="entry-card">
         <div class="entry-thumb"><span>作品</span></div>
         <div class="entry-body">
-          <time datetime="2026-11">2026 年 11 月</time>
+          <time datetime="2026-6">2026 年 6 月</time>
           <h3>作品一：智能导购 Agent</h3>
           <p>服装店 AI 导购助手：把用户提问分成导购和闲聊两类，导购链路用 Text-to-SQL 查询 42 条商品数据，用 FAISS 向量检索回答退换货、运费、积分等店铺政策，并通过事实校验和边界拒绝避免编造库存或假装完成下单。服务用 FastAPI + LangChain 搭建，接入 DeepSeek 和 bge-m3 向量模型；短期记忆保留最近 5 轮对话，长期记忆按 session_id 存进 SQLite，重启后不丢失、会话之间互相隔离。文档还记录了二期从 Flask 迁到 FastAPI 时只改入口层和存储层、Agent 和工具层不动的取舍，以及 33 条一期验收用例和 5 条二期新增用例的测试结果。</p>
           <a href="https://www.modelscope.cn/studios/y15039957095/shop-guide-agent" target="_blank" rel="noopener">查看作品 →</a>
